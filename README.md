@@ -1,5 +1,105 @@
 # Sistema-Bancario-Em-POO-Python
 Implementação de um sistema bancário em Python baseado em Programação Orientada a Objetos (POO), responsável por armazenar e gerenciar dados de clientes e contas bancárias, além de permitir operações como depósitos, saques e transferências.
 
-# Aviso
-Todos os dados usados ​​neste projeto são fictícios e usados ​​apenas para fins educacionais.
+## 🎯 Objetivo
+Implementar um sistema bancário aplicando na prática os principais conceitos de POO em Python, como:
+
+- Encapsulamento;
+- Herança;
+- Polimorfismo;
+- Classes Abstratas.
+
+## Diagrama UML
+```mermaid
+classDiagram
+
+class Cliente {
+  - endereco: str
+  - contas: list
+  + realizar_transacao(conta, transacao)
+  + adicionar_conta(conta)
+}
+
+class PessoaFisica {
+  - cpf: str
+  - nome: str
+  - data_nascimento: date
+}
+
+class Conta {
+  - saldo: float
+  - numero: int
+  - agencia: str
+  - cliente: Cliente
+  - historico: Historico
+  + sacar(valor)
+  + depositar(valor)
+}
+
+class ContaCorrente {
+  - limite: float
+  - limite_saques: int
+}
+
+class Historico {
+  + adicionar_transacao(transacao)
+}
+
+class Transacao {
+  <<interface>>
+  + registrar(conta)
+}
+
+class Deposito {
+  - valor: float
+}
+
+class Saque {
+  - valor: float
+}
+
+Cliente "1" --> "*" Conta
+Conta --> "1" Historico
+Historico --> "*" Transacao
+
+PessoaFisica --|> Cliente
+ContaCorrente --|> Conta
+
+Deposito --|> Transacao
+Saque --|> Transacao
+```
+## ⚙️ Funcionalidades
+- 👤 Cadastro de clientes (Pessoa Física);
+- 🏦 Criação de contas bancárias;
+- 💰 Depósitos;
+- 💸 Saques com limite;
+- 📜 Registro de histórico de transações.
+
+## 📚 Estrutura do Projeto
+
+```
+Sistema-Bancario-Em-POO-Python/  
+├── src/  
+│   └── main.py           Fonte do programa.
+├── .gitignore
+├── LICENSE
+└── README.md  
+```
+## 🚀 Como executar o projeto
+#### Clonar o repositório
+```
+git clone https://github.com/lohan-ribeiro/Sistema-Bancario-Em-POO-Python.git
+```
+
+#### Acessar a pasta
+```
+cd Sistema-Bancario-Em-POO-Python
+```
+
+#### Executar o projeto
+```
+python main.py
+```
+
+# ⚠️ Aviso
+Todos os dados usados neste projeto são fictícios e usados apenas para fins educacionais.
