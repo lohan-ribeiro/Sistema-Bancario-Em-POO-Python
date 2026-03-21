@@ -16,8 +16,8 @@ classDiagram
 class Cliente {
   - endereco: str
   - contas: list
-  + realizar_transacao(conta, transacao)
-  + adicionar_conta(conta)
+  + realizar_transacao(conta : Conta, transacao: Transacao)
+  + adicionar_conta(conta : Conta)
 }
 
 class PessoaFisica {
@@ -32,8 +32,10 @@ class Conta {
   - agencia: str
   - cliente: Cliente
   - historico: Historico
-  + sacar(valor)
-  + depositar(valor)
+  + saldo() : float
+  + nova_conta(cliente : Cliente, numero : int) : Conta
+  + sacar(valor : float) : bool
+  + depositar(valor : float) : bool
 }
 
 class ContaCorrente {
@@ -42,12 +44,12 @@ class ContaCorrente {
 }
 
 class Historico {
-  + adicionar_transacao(transacao)
+  + adicionar_transacao(transacao : Transacao)
 }
 
 class Transacao {
   <<interface>>
-  + registrar(conta)
+  + registrar(conta : Conta)
 }
 
 class Deposito {
@@ -59,6 +61,7 @@ class Saque {
 }
 
 Cliente "1" --> "*" Conta
+Cliente "realiza" --> "*" Transacao
 Conta --> "1" Historico
 Historico --> "*" Transacao
 
