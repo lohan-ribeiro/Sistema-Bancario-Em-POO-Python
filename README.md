@@ -78,6 +78,14 @@ Saque --|> Transacao
 - 💸 Saques com limite;
 - 📜 Registro de histórico de transações.
 
+## 📌 Melhorias
+
+- [ ] Melhorar a interface do usuário (CLI interativa e futura API web)
+- [ ] Implementar persistência de dados com SQLite
+- [ ] Refatorar o código em camadas (models, services, repositories)
+- [ ] Adicionar testes automatizados com pytest e integração contínua (CI)
+- [ ] Implementar novas funcionalidades (transferência entre contas e novos tipos de conta)
+            
 ## 📚 Estrutura do Projeto
 
 ```
